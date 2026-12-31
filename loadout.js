@@ -46,7 +46,3 @@ function migrateEquipmentSave(data){
   data.dungeonClears=Number.isFinite(data.dungeonClears)?Math.max(0,Math.floor(data.dungeonClears)):0;
   delete data.blueprints;
 }
-
-function renderDungeonTab(){
-  document.getElementById('dungeonClearCount').textContent=save.dungeonClears||0;
-}

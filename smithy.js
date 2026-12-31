@@ -4,7 +4,7 @@ const MAX_EQUIPMENT_LEVEL=100;
 const EQUIPMENT_LEVEL_GROWTH=.05;
 const EQUIPMENT_QUALITY_ORDER=['common','rare','epic','legend'];
 const UPGRADE_MATERIAL_NAMES={weapon:'武器图纸',gloves:'手套图纸',ring:'戒指图纸',helmet:'头盔图纸',armor:'衣服图纸',boots:'鞋子图纸'};
-const EQUIPMENT_STAT_NAMES={damage:'伤害加成',maxHp:'最大生命',armor:'护甲减伤',speed:'移动速度',regen:'生命回复'};
+const EQUIPMENT_STAT_NAMES={damage:'伤害加成',maxHp:'城墙生命',armor:'城墙减伤',speed:'攻击速度',regen:'城墙修复'};
 function emptyUpgradeMaterials(){return Object.fromEntries(Object.keys(UPGRADE_MATERIAL_NAMES).map(slot=>[slot,0]));}
 function normalizeResourceCount(value){return Number.isFinite(value)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(value))):0;}
 function formatResourceCount(value){return value>=10000?(value/10000).toFixed(1)+'万':String(value);}
@@ -22,8 +22,8 @@ function normalizeEquipmentProgression(eq){
 function formatEquipmentStat(key,value){
   const n=(value,digits)=>Number(value.toFixed(digits)).toLocaleString('zh-CN',{maximumFractionDigits:digits});
   if(['damage','armor','speed'].includes(key))return '+'+n(value*100,2)+'%';
-  if(key==='maxHp')return '+'+n(value,2)+' HP';
-  if(key==='regen')return '+'+n(value,2)+' HP/s';
+  if(key==='maxHp')return '+'+n(value,2)+' 生命';
+  if(key==='regen')return '+'+n(value,2)+' /秒';
   return '+'+n(value,2);
 }
 function findOwnedEquipment(uid){return save.inventory.find(eq=>eq.uid===uid)||Object.values(save.equips).find(eq=>eq&&eq.uid===uid)||null;}
@@ -73,7 +73,7 @@ function renderEquipmentDetail(eq){
     ${cost?`<div class="upgrade-costs"><div class="${goldEnough?'':'insufficient'}"><span>◉ 金币</span><b>${cost.gold}</b><small>拥有 ${save.gold.toLocaleString('zh-CN')}</small></div><div class="${materialEnough?'':'insufficient'}"><span>${UPGRADE_MATERIAL_NAMES[eq.slotType]}</span><b>${cost.materials}</b><small>拥有 ${save.upgradeMaterials[eq.slotType]}</small></div></div>`:'<div class="max-level-message">✦ Lv.100 · 满级装备</div>'}
     <p class="upgrade-status" role="status">${status}</p>
     <button class="upgrade-equipment-button" id="upgradeEquipmentButton" ${canUpgrade?'':'disabled'} onclick="upgradeEquipment(${eq.uid})">${cost?'升级装备 · Lv.'+(eq.level+1):'已达最高等级'}</button>
-    <p class="upgrade-explain">每级增加基础属性的 5% · 图纸通过战斗与副本获取</p>
+    <p class="upgrade-explain">每级增加基础属性的 5% · 图纸通过守关获取</p>
     <div class="modal-btns">${isEquipped?`<button class="btn-unequip" onclick="unequipItem('${eq.slotType}')">卸下装备</button>`:`<button class="btn-equip" onclick="equipItem(${eq.uid})">装备</button>`}<button class="btn-discard" onclick="discardItem(${eq.uid})" aria-label="丢弃装备">丢弃</button></div>
     <button class="btn-close-modal" onclick="closeEquipModal()">关闭</button>`;
 }
@@ -144,7 +144,7 @@ function renderSynthesis(){
     <div class="synthesis-preview" ${preview?`style="--rarity:${EQUIP_RARITIES[preview.rarity].color}"`:''}>${preview?`${equipmentIcon(preview.slotType)}<div><strong>${preview.name}</strong><span>${EQUIP_RARITIES[preview.rarity].name} · Lv.${preview.level}</span></div><b>${items.length} / 3</b>`:'<span>选择第一件装备，预览合成结果</span>'}</div>
     <div class="synthesis-rules">部位以第一件为准，可混合部位；继承最高等级。<br>合成消耗所选 3 件装备，不额外消耗金币或图纸。<br>普通 → 稀有 → 史诗 → 传说（最高品质）</div>
     <div class="synthesis-list-heading">选择背包装备 <span>${items.length} / 3</span></div>
-    <div class="synthesis-candidates">${candidates||'<p class="synthesis-empty">背包暂无装备，挑战战役或副本可以获得。</p>'}</div>
+    <div class="synthesis-candidates">${candidates||'<p class="synthesis-empty">背包暂无装备，守关即可获得。</p>'}</div>
     <button class="upgrade-equipment-button synthesis-confirm" id="synthesisConfirm" ${items.length===3?'':'disabled'} onclick="performSynthesis()">${items.length===3?'合成 · '+EQUIP_RARITIES[preview.rarity].name+'装备':'选择 3 件同品质装备'}</button>`;
 }
 function performSynthesis(){
@@ -161,26 +161,6 @@ function inspectSynthesisResult(){
   const result=findOwnedEquipment(synthesisResultUid);closeSynthesis();if(result)openEquipDetail(result);
 }
 
-// Upgrade resources are run loot until the player extracts them at the result screen.
-function awardEnemyUpgradeLoot(enemy){
-  const gold=enemy.isBoss?(enemy.bossTier==='mini'?100:250):enemy.isElite?40:4;
-  runGold+=Math.round(gold*playerStats.gold);
-  const slots=Object.keys(UPGRADE_MATERIAL_NAMES);
-  if(enemy.isBoss){
-    const slot=slots[rngI(0,slots.length-1)];
-    runUpgradeMaterials[slot]+=rngI(1,5);
-  }else if(Math.random()<.05){
-    const slot=slots[rngI(0,slots.length-1)];runUpgradeMaterials[slot]+=1;
-  }
-  document.getElementById('irGold').textContent=formatResourceCount(runGold);
-}
-function appendUpgradeLootResults(container){
-  const gold=document.createElement('div');gold.className='loot-chip gold-loot';gold.textContent='◉ 金币 ×'+runGold;container.appendChild(gold);
-  for(const [slot,name] of Object.entries(UPGRADE_MATERIAL_NAMES)){
-    if(runUpgradeMaterials[slot]<=0)continue;
-    const chip=document.createElement('div');chip.className='loot-chip material-loot';chip.textContent=name+' ×'+runUpgradeMaterials[slot];container.appendChild(chip);
-  }
-}
 document.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||typeof gState==='undefined'||gState!=='lobby')return;
   if(!document.getElementById('synthesisModal').hidden)closeSynthesis();else closeEquipModal();

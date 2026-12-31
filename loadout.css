@@ -29,7 +29,7 @@
 .inv-empty{border:1px solid #a4c3cd12;background:#a8cad204}.inv-empty:after{content:"";width:4px;height:4px;border-radius:50%;background:#9cbec518}
 .inventory-empty{font-size:10px;color:#7f94a2;text-align:center;padding:13px 0;line-height:1.7}
 #equipModal{z-index:60;background:#0b1524d9;backdrop-filter:blur(9px);padding:22px}.modal-card{border:1px solid #c9e0db29;background:linear-gradient(145deg,#293a44,#1b2537);padding:25px 20px;max-height:calc(100% - 40px);overflow:auto;touch-action:pan-y}.modal-ico .gear-icon{width:77px;height:77px;filter:drop-shadow(0 5px 5px #0005)}.modal-name{font-size:19px;letter-spacing:1px;margin-top:6px}.modal-rar{color:#9cb4ba}.modal-stat{background:#121f2b;font-size:12px;border:1px solid #abc5cc17}.btn-equip{background:linear-gradient(125deg,#c5efd5,#8bd6bd);color:#18302a}.btn-unequip{background:#a7b4c6}.btn-close-modal{color:#91a8b4;border-color:#b4ccd722;margin-top:12px}
-/* Bottom nav styles are handled in polish.css */
+/* Bottom nav styles are handled in lobby.css */
 .dungeon-badge{font-size:9px;color:#b7a5e2;border:1px solid #b5a0e633;border-radius:20px;padding:6px 9px;background:#b8a5f008}
 .dungeon-card{border:1px solid #b9a4e42c;border-radius:19px;overflow:hidden;background:linear-gradient(145deg,#252a3f,#1a2433);flex-shrink:0}
 .dungeon-art{height:232px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#6d62a640,transparent 65%),linear-gradient(#161e32,#2a3046)}
