@@ -1,12 +1,12 @@
 {
-  "name": "西游镇妖关",
-  "short_name": "西游镇妖关",
-  "description": "西游题材像素城墙塔防",
+  "name": "蚀夜守望",
+  "short_name": "蚀夜守望",
+  "description": "暗黑哥特像素塔防",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "portrait",
-  "background_color": "#12142b",
-  "theme_color": "#12142b",
+  "background_color": "#07060f",
+  "theme_color": "#07060f",
   "icons": [
     { "src": "icon.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

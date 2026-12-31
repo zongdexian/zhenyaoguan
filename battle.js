@@ -2,7 +2,7 @@
 
 // Wall-defence simulation. It knows nothing about the canvas: the view reads this state and drains `events`.
 function createBattle(bonus={},random=Math.random){
-  const HERO={x:187,y:590},PET={x:222,y:596},SPAWN_Y=GRID.y-34,ARMED_Y=GRID.y-22;
+  const HERO={x:189,y:WALL_Y+14},PET={x:232,y:WALL_Y+8},SPAWN_Y=GRID.y-34,ARMED_Y=GRID.y-22;
   const STARTING_OFFERS=[['archer'],['mana']];
   const wallMax=Math.round(200+(bonus.maxHp||0));
   let uid=0,spawns=[],waveClock=0,heroClock=.6,petClock=1.1;
@@ -10,20 +10,20 @@ function createBattle(bonus={},random=Math.random){
     status:'play',time:0,wave:0,waves:CHAPTER.waves.length,kills:0,gold:0,
     mana:6,maxMana:20,wallHp:wallMax,wallMax,
     level:1,xp:0,xpNeed:3,pendingUpgrades:0,offer:null,rerolls:1,
-    deck:{},runes:{},cooldowns:{},items:{peach:0,spring:0},
-    units:[],enemies:[],shots:[],fires:[],events:[],slain:[],
+    deck:{},omens:{},cooldowns:{},items:{candle:0,vial:0},
+    units:[],enemies:[],shots:[],suns:[],events:[],slain:[],
     hero:HERO,pet:PET,
   };
   const emit=(type,data={})=>b.events.push({type,...data});
   const total=(id,key)=>CARDS[id].levels.slice(0,b.deck[id]||1).reduce((sum,level)=>sum+(level?.[key]||0),0);
-  const rune=id=>RUNES[id].levels.slice(0,b.runes[id]||0).reduce((sum,value)=>sum+value,0);
-  const power=()=>(1+(bonus.damage||0))*(1+rune('power'));
-  const haste=()=>(1+(bonus.speed||0))*(1+rune('haste'));
-  const manaRate=()=>(1+(bonus.mana||0))*(1+rune('mana'));
+  const omen=id=>OMENS[id].levels.slice(0,b.omens[id]||0).reduce((sum,value)=>sum+value,0);
+  const power=()=>(1+(bonus.damage||0))*(1+omen('power'));
+  const haste=()=>(1+(bonus.speed||0))*(1+omen('haste'));
+  const manaRate=()=>(1+(bonus.mana||0))*(1+omen('mana'));
   const cellCenter=(col,row)=>({x:GRID.x+(col+.5)*GRID.cell,y:GRID.y+(row+.5)*GRID.cell});
   const unitAt=(col,row)=>b.units.find(unit=>unit.col===col&&unit.row===row);
   const cooldownOf=id=>CARDS[id].cooldown*(1-total(id,'cooldown'));
-  const unitMaxHp=id=>Math.round(CARDS[id].hp*(1+total(id,'hp'))*(1+rune('guard')));
+  const unitMaxHp=id=>Math.round(CARDS[id].hp*(1+total(id,'hp'))*(1+omen('guard')));
 
   // The area a card would cover, used both for targeting and for the drag preview.
   function reach(id,col,row){
@@ -49,7 +49,7 @@ function createBattle(bonus={},random=Math.random){
     b.mana-=CARDS[id].cost;b.cooldowns[id]=cooldownOf(id);
     const {x,y}=cellCenter(col,row);
     if(CARDS[id].kind==='spell'){
-      b.fires.push({x,y:WALL_Y-6,damage:CARDS[id].damage*(1+total(id,'damage'))*power(),hit:new Set()});
+      b.suns.push({x,y:WALL_Y-6,damage:CARDS[id].damage*(1+total(id,'damage'))*power(),hit:new Set()});
       emit('cast',{id,x});
     }else{
       const hp=unitMaxHp(id);
@@ -64,7 +64,7 @@ function createBattle(bonus={},random=Math.random){
   // ── Upgrades ──
   function upgradeOptions(){
     const options=[];
-    for(const [group,defs,owned] of [['card',CARDS,b.deck],['rune',RUNES,b.runes]]){
+    for(const [group,defs,owned] of [['card',CARDS,b.deck],['omen',OMENS,b.omens]]){
       const full=Object.keys(owned).length>=MAX_DECK;
       for(const id in defs){
         const stars=owned[id]||0;
@@ -89,7 +89,7 @@ function createBattle(bonus={},random=Math.random){
     if(b.offer||b.status!=='play'||!b.pendingUpgrades)return false;
     b.pendingUpgrades--;
     const starter=STARTING_OFFERS.shift();
-    const options=starter?starter.map(id=>({group:CARDS[id]?'card':'rune',id,stars:1})):rollOffer();
+    const options=starter?starter.map(id=>({group:CARDS[id]?'card':'omen',id,stars:1})):rollOffer();
     if(!options.length){b.gold+=30;return false;}
     b.offer={options,starter:!!starter};emit('offer');return true;
   }
@@ -100,10 +100,10 @@ function createBattle(bonus={},random=Math.random){
   function choose(index){
     const option=b.offer?.options[index];if(!option)return false;
     b.offer=null;
-    const owned=option.group==='card'?b.deck:b.runes;owned[option.id]=option.stars;
+    const owned=option.group==='card'?b.deck:b.omens;owned[option.id]=option.stars;
     if(option.group==='card')b.cooldowns[option.id]=b.cooldowns[option.id]||0;
     if(option.id==='guard'){
-      const max=Math.round(wallMax*(1+rune('guard')));b.wallHp+=max-b.wallMax;b.wallMax=max;
+      const max=Math.round(wallMax*(1+omen('guard')));b.wallHp+=max-b.wallMax;b.wallMax=max;
     }
     for(const unit of b.units){
       const max=unitMaxHp(unit.id);if(max>unit.maxHp){unit.hp+=max-unit.maxHp;unit.maxHp=max;}
@@ -113,7 +113,7 @@ function createBattle(bonus={},random=Math.random){
     return true;
   }
   function gainXp(amount){
-    b.xp+=amount*(1+rune('wisdom'));
+    b.xp+=amount*(1+omen('wisdom'));
     while(b.xp>=b.xpNeed){
       b.xp-=b.xpNeed;b.level++;b.xpNeed=3+(b.level-1)*3;b.pendingUpgrades++;emit('level');
     }
@@ -122,7 +122,7 @@ function createBattle(bonus={},random=Math.random){
   // ── Items ──
   function useItem(id){
     if(!b.items[id]||b.status!=='play')return false;
-    if(id==='peach'){if(b.wallHp>=b.wallMax)return false;b.wallHp=Math.min(b.wallMax,b.wallHp+b.wallMax*.3);}
+    if(id==='candle'){if(b.wallHp>=b.wallMax)return false;b.wallHp=Math.min(b.wallMax,b.wallHp+b.wallMax*.3);}
     else{if(b.mana>=b.maxMana)return false;b.mana=Math.min(b.maxMana,b.mana+6);}
     b.items[id]--;emit('item',{id});return true;
   }
@@ -150,9 +150,9 @@ function createBattle(bonus={},random=Math.random){
     if(enemy.hp>0)return;
     enemy.dead=true;b.kills++;b.slain.push(enemy.type);b.gold+=ENEMIES[enemy.type].gold;
     emit('kill',{x:enemy.x,y:enemy.y,enemy,kind});gainXp(ENEMIES[enemy.type].xp);
-    const chance=enemy.boss?1:(enemy.type==='bull'?.12:.025)+rune('drop');
+    const chance=enemy.boss?1:(enemy.type==='gargoyle'?.12:.025)+omen('drop');
     if(random()<chance){
-      const id=random()<.5?'peach':'spring';b.items[id]++;emit('drop',{x:enemy.x,y:enemy.y,id});
+      const id=random()<.5?'candle':'vial';b.items[id]++;emit('drop',{x:enemy.x,y:enemy.y,id});
     }
   }
   function blockerFor(enemy){
@@ -210,8 +210,8 @@ function createBattle(bonus={},random=Math.random){
   function updateHero(dt){
     heroClock-=dt*(1+(bonus.speed||0));petClock-=dt*(1+(bonus.speed||0));
     const target=frontEnemy();if(!target)return;
-    if(heroClock<=0){heroClock=.8;shoot('staff',HERO.x+16,HERO.y-34,target,10*power(),430);}
-    if(petClock<=0){petClock=1.6;shoot('orb',PET.x,PET.y-20,target,13*power(),330);}
+    if(heroClock<=0){heroClock=.8;shoot('crescent',HERO.x+20,HERO.y-50,target,10*power(),430);}
+    if(petClock<=0){petClock=1.6;shoot('moon',PET.x,PET.y-20,target,13*power(),330);}
   }
   function updateUnits(dt){
     for(const unit of b.units){
@@ -221,8 +221,8 @@ function createBattle(bonus={},random=Math.random){
       const target=frontEnemy(reach(unit.id,unit.col,unit.row));if(!target){unit.clock=0;continue;}
       unit.clock=card.interval;unit.attack=1;
       const damage=card.damage*(1+total(unit.id,'damage'))*power();
-      if(unit.id==='archer')shoot('arrow',unit.x+8,unit.y-26,target,damage,520);
-      else shoot('ice',unit.x+16,unit.y-38,target,damage,360,{freeze:card.freeze+total(unit.id,'freeze')});
+      if(unit.id==='archer')shoot('arrow',unit.x+16,unit.y-24,target,damage,520);
+      else shoot('frost',unit.x+20,unit.y-44,target,damage,360,{freeze:card.freeze+total(unit.id,'freeze')});
     }
   }
   function updateShots(dt){
@@ -236,7 +236,7 @@ function createBattle(bonus={},random=Math.random){
       const enemy=b.enemies.find(e=>!e.dead&&Math.hypot(e.x-shot.x,e.y-10-shot.y)<e.radius+3);
       if(enemy){
         shot.life=0;
-        if(shot.kind==='ice'){
+        if(shot.kind==='frost'){
           enemy.slow=2.2;
           if(random()<shot.freeze*(enemy.boss?.35:1)){enemy.frozen=1.2;emit('freeze',{x:enemy.x,y:enemy.y});}
         }
@@ -246,15 +246,15 @@ function createBattle(bonus={},random=Math.random){
     }
     b.shots=b.shots.filter(shot=>shot.life>0);
   }
-  function updateFires(dt){
-    for(const fire of b.fires){
-      fire.y-=300*dt;
+  function updateSuns(dt){
+    for(const sun of b.suns){
+      sun.y-=300*dt;
       for(const enemy of b.enemies){
-        if(enemy.dead||fire.hit.has(enemy.uid)||Math.abs(enemy.x-fire.x)>GRID.cell/2+enemy.radius*.6||Math.abs(enemy.y-fire.y)>26)continue;
-        fire.hit.add(enemy.uid);if(!enemy.boss)enemy.push=16;damageEnemy(enemy,fire.damage,'fire');
+        if(enemy.dead||sun.hit.has(enemy.uid)||Math.abs(enemy.x-sun.x)>GRID.cell/2+enemy.radius*.6||Math.abs(enemy.y-sun.y)>26)continue;
+        sun.hit.add(enemy.uid);if(!enemy.boss)enemy.push=16;damageEnemy(enemy,sun.damage,'sun');
       }
     }
-    b.fires=b.fires.filter(fire=>fire.y>SPAWN_Y);
+    b.suns=b.suns.filter(sun=>sun.y>SPAWN_Y);
   }
 
   function finish(status){if(b.status==='play'){b.status=status;emit('finish',{status});}}
@@ -268,7 +268,7 @@ function createBattle(bonus={},random=Math.random){
     b.wallHp=Math.min(b.wallMax,b.wallHp+(bonus.regen||0)*dt);
     for(const id in b.cooldowns)b.cooldowns[id]=Math.max(0,b.cooldowns[id]-dt);
     while(spawns.length&&spawns[0].at<=b.time)spawn(spawns.shift().type);
-    updateHero(dt);updateUnits(dt);updateShots(dt);updateFires(dt);
+    updateHero(dt);updateUnits(dt);updateShots(dt);updateSuns(dt);
     for(const enemy of b.enemies)if(!enemy.dead)moveEnemy(enemy,dt);
     b.enemies=b.enemies.filter(enemy=>!enemy.dead);spreadEnemies(dt);
     if(b.status!=='play')return;

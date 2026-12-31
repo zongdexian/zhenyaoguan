@@ -24,9 +24,9 @@ function renderLobby(){
 }
 function renderMissionTab(){
   document.getElementById('chapterName').textContent=CHAPTER.name;
-  document.getElementById('chapterRecord').textContent=save.chapterClears?`已通关 ${save.chapterClears} 次`:save.bestWave?`最远守到第 ${save.bestWave} 波`:`共 ${CHAPTER.waves.length} 波 · 妖王 黑风怪`;
+  document.getElementById('chapterRecord').textContent=save.chapterClears?`已通关 ${save.chapterClears} 次`:save.bestWave?`最远守到第 ${save.bestWave} 波`:`共 ${CHAPTER.waves.length} 波 · 首领 蚀日主教`;
 }
-// Static pixel portraits: <canvas data-sprite="hero" data-scale="2">.
+// Static pixel portraits: <canvas data-sprite="watcher" data-scale="2">.
 function paintPortraits(){
   for(const element of document.querySelectorAll('canvas[data-sprite]')){
     const img=Pixel.sprite(element.dataset.sprite,0,Number(element.dataset.scale)||1);
@@ -88,7 +88,7 @@ function finishRun(status){
   writeSave();Audio.stopBGM();if(won)Audio.victory();else Audio.gameOver();
   BATTLE_OPTIONS.loot=[
     {name:'金币',count:loot.gold,color:'#f0b52e',sprite:'coin'},
-    {name:'灵石',count:loot.fragments,color:'#3fc9a2',sprite:'gem'},
+    {name:'星尘',count:loot.fragments,color:'#3fc9a2',sprite:'dust'},
     ...loot.equips.map(eq=>({name:eq.name,count:1,color:EQUIP_RARITIES[eq.rarity].color,image:iconImage(eq.slotType)})),
     ...Object.entries(loot.materials).filter(([,count])=>count).map(([slot,count])=>({name:UPGRADE_MATERIAL_NAMES[slot],count,color:'#779eae',image:iconImage(slot)})),
   ];

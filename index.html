@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="西游镇妖关">
+<meta name="apple-mobile-web-app-title" content="蚀夜守望">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#12142b">
-<title>西游镇妖关</title>
+<meta name="theme-color" content="#07060f">
+<title>蚀夜守望</title>
 <!-- iOS 主屏幕图标 -->
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="apple-touch-icon" sizes="152x152" href="icon.png">
@@ -234,9 +234,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 .rarity-epic{color:#9b59b6;}
 .rarity-legend{color:#f9ca24;}
 </style>
-<link rel="stylesheet" href="loadout.css?v=xiyou-1">
-<link rel="stylesheet" href="smithy.css?v=xiyou-1">
-<link rel="stylesheet" href="lobby.css?v=xiyou-1">
+<link rel="stylesheet" href="loadout.css?v=eclipse-1">
+<link rel="stylesheet" href="smithy.css?v=eclipse-1">
+<link rel="stylesheet" href="lobby.css?v=eclipse-1">
 </head>
 <body>
 <div id="app">
@@ -246,26 +246,26 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 <div class="screen active" id="lobbyScreen">
   <div id="statusBar">
     <div class="survivor-profile">
-      <div class="profile-avatar" aria-hidden="true"><canvas data-sprite="hero" data-crop=".62" data-scale="2"></canvas></div>
+      <div class="profile-avatar" aria-hidden="true"><canvas data-sprite="watcher" data-crop=".62" data-scale="2"></canvas></div>
       <div>
-        <div class="profile-name">齐天大圣</div>
+        <div class="profile-name">守夜人</div>
         <div class="profile-lv-num" id="lobbyLvNum">Lv.1</div>
       </div>
     </div>
     <div class="res-chips">
-      <div class="res-chip" title="灵石"><canvas data-sprite="gem"></canvas><span id="resFragments">0</span></div>
+      <div class="res-chip" title="星尘"><canvas data-sprite="dust"></canvas><span id="resFragments">0</span></div>
       <div class="res-chip" title="金币"><canvas data-sprite="coin"></canvas><span id="resGold">0</span></div>
     </div>
   </div>
 
   <div id="lobbyContent">
-    <!-- 守关 -->
+    <!-- 守夜 -->
     <div class="tab-page active" id="tab-mission">
       <canvas id="missionMapCanvas" width="780" height="1530"></canvas>
-      <div class="chapter-head"><h1>镇妖关</h1><p>西游守城记</p></div>
+      <div class="chapter-head"><h1>蚀夜守望</h1><p>在黑日之下守住最后的烛火</p></div>
       <div class="chapter-card">
         <div class="chapter-plaque"><strong id="chapterName"></strong><span id="chapterRecord"></span></div>
-        <button class="start-button" id="btnGo" onclick="startMission()">开始守关</button>
+        <button class="start-button" id="btnGo" onclick="startMission()">进入长夜</button>
       </div>
     </div>
 
@@ -282,8 +282,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             </div>
             <div class="character-showcase">
               <div class="character-halo"></div>
-              <canvas class="character-portrait" data-sprite="hero" data-scale="2" role="img" aria-label="齐天大圣：头戴凤翅紫金冠，身披红袍金甲，手持金箍棒"></canvas>
-              <div class="character-caption"><strong>齐天大圣</strong><span>金箍棒 · 镇守山门</span></div>
+              <canvas class="character-portrait" data-sprite="watcher" data-scale="2" role="img" aria-label="守夜人：身披余烬色兜帽长袍，手持日轮法杖"></canvas>
+              <div class="character-caption"><strong>守夜人</strong><span>日轮法杖 · 圣坛守护者</span></div>
             </div>
             <div class="equipment-column" id="equipmentRight">
               <button class="equip-slot" id="slot-helmet" onclick="openEquipSlot('helmet')" aria-label="头盔装备位"></button>
@@ -302,7 +302,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
             <button class="synthesis-entry" id="synthesisButton" onclick="openSynthesis()"><span>✦</span> 装备合成</button>
           </div>
           <div class="inventory-grid" id="inventoryGrid"></div>
-          <p class="inventory-empty" id="inventoryEmpty" hidden>背包暂无装备，守关即可获得。</p>
+          <p class="inventory-empty" id="inventoryEmpty" hidden>背包暂无装备，守夜即可获得。</p>
         </div>
       </div>
     </div>
@@ -310,9 +310,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
     <!-- 强化 -->
     <div class="tab-page" id="tab-agent">
       <div class="agent-hero">
-        <div class="agent-avatar"><canvas data-sprite="hero" data-crop=".62" data-scale="2"></canvas></div>
+        <div class="agent-avatar"><canvas data-sprite="watcher" data-crop=".62" data-scale="2"></canvas></div>
         <div class="agent-meta">
-          <div class="agent-name">齐天大圣</div>
+          <div class="agent-name">守夜人</div>
           <div class="agent-stars" id="agentStars">★★★☆☆</div>
           <div class="agent-lv">等级 <span id="agentLevel">1</span></div>
         </div>
@@ -327,31 +327,31 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0a0a0f;font-family:
 
   <!-- Bottom Nav -->
   <div id="bottomNav">
-    <button class="nav-btn" onclick="switchTab('character')" id="nav-character"><span class="nav-icon" aria-hidden="true">甲</span>装备</button>
-    <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission"><span class="nav-icon" aria-hidden="true">关</span>守关</button>
-    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent"><span class="nav-icon" aria-hidden="true">炼</span>强化</button>
+    <button class="nav-btn" onclick="switchTab('character')" id="nav-character"><span class="nav-icon" aria-hidden="true">◈</span>装备</button>
+    <button class="nav-btn active" onclick="switchTab('mission')" id="nav-mission"><span class="nav-icon" aria-hidden="true">☾</span>守夜</button>
+    <button class="nav-btn" onclick="switchTab('agent')" id="nav-agent"><span class="nav-icon" aria-hidden="true">✦</span>强化</button>
   </div>
 </div>
 
 <!-- ===================== BATTLE ===================== -->
 <div class="screen" id="gameScreen">
-  <canvas id="gameCanvas" aria-label="守关战场"></canvas>
+  <canvas id="gameCanvas" aria-label="守夜战场"></canvas>
 </div>
 
 </div><!-- /phoneFrame -->
 </div><!-- /app -->
 
-<script src="loadout.js?v=xiyou-1"></script>
-<script src="smithy.js?v=xiyou-1"></script>
-<script src="pixel.js?v=xiyou-1"></script>
-<script src="battle-data.js?v=xiyou-1"></script>
-<script src="battle.js?v=xiyou-1"></script>
-<script src="scene.js?v=xiyou-1"></script>
-<script src="battle-view.js?v=xiyou-1"></script>
+<script src="loadout.js?v=eclipse-1"></script>
+<script src="smithy.js?v=eclipse-1"></script>
+<script src="pixel.js?v=eclipse-1"></script>
+<script src="battle-data.js?v=eclipse-1"></script>
+<script src="battle.js?v=eclipse-1"></script>
+<script src="scene.js?v=eclipse-1"></script>
+<script src="battle-view.js?v=eclipse-1"></script>
 <script>
 'use strict';
 // ============================================================
-//   西游镇妖关
+//   蚀夜守望
 // ============================================================
 
 // ── 响应式缩放 ──
@@ -395,8 +395,8 @@ function defaultSave(){
 const EQUIP_SLOTS = {
   weapon:  { name:'武器',   icon:'⚔️',  statKey:'damage',      desc:'提升全体伤害' },
   gloves:  { name:'手套',   icon:'🧤',  statKey:'damage',      desc:'提升全体伤害' },
-  ring:    { name:'戒指',   icon:'💍',  statKey:'regen',       desc:'持续修复城墙' },
-  helmet:  { name:'头盔',   icon:'⛑️',  statKey:'maxHp',       desc:'提升城墙生命' },
+  ring:    { name:'戒指',   icon:'💍',  statKey:'regen',       desc:'持续修复圣坛' },
+  helmet:  { name:'头盔',   icon:'⛑️',  statKey:'maxHp',       desc:'提升圣坛生命' },
   armor:   { name:'衣服',   icon:'👕',  statKey:'armor',       desc:'提升护甲减伤' },
   boots:   { name:'鞋子',   icon:'👟',  statKey:'speed',       desc:'提升攻击速度' },
 };
@@ -487,12 +487,12 @@ function writeSave(){ localStorage.setItem(SAVE_KEY,JSON.stringify(save)); }
 loadSave();
 
 const AGENT_STAT_DEFS = {
-  maxHp:      {icon:'城', name:'城墙生命',   desc:'+30 / 级', costBase:30, costMult:1.4, apply:lv=>lv*30},
+  maxHp:      {icon:'坛', name:'圣坛生命',   desc:'+30 / 级', costBase:30, costMult:1.4, apply:lv=>lv*30},
   damage:     {icon:'力', name:'全体伤害',   desc:'+8% / 级',    costBase:40, costMult:1.5, apply:lv=>lv*0.08},
   speed:      {icon:'疾', name:'攻击速度',   desc:'+5% / 级',    costBase:30, costMult:1.4, apply:lv=>lv*0.05},
-  armor:      {icon:'甲', name:'城墙减伤',   desc:'+6% / 级',    costBase:50, costMult:1.6, apply:lv=>lv*0.06},
-  regen:      {icon:'愈', name:'城墙修复',   desc:'每秒 +1 / 级',costBase:45, costMult:1.5, apply:lv=>lv*1},
-  pickupRange:{icon:'灵', name:'灵力恢复',   desc:'+4% / 级',    costBase:25, costMult:1.3, apply:lv=>lv*0.04},
+  armor:      {icon:'甲', name:'圣坛减伤',   desc:'+6% / 级',    costBase:50, costMult:1.6, apply:lv=>lv*0.06},
+  regen:      {icon:'愈', name:'圣坛修复',   desc:'每秒 +1 / 级',costBase:45, costMult:1.5, apply:lv=>lv*1},
+  pickupRange:{icon:'辉', name:'星辉恢复',   desc:'+4% / 级',    costBase:25, costMult:1.3, apply:lv=>lv*0.04},
 };
 function statCost(k){ const d=AGENT_STAT_DEFS[k],lv=save.agentStats[k].level; return Math.round(d.costBase*Math.pow(d.costMult,lv)); }
 function getPermBonus(){ const b={}; for(const k in AGENT_STAT_DEFS) b[k]=AGENT_STAT_DEFS[k].apply(save.agentStats[k].level); return b; }
@@ -534,11 +534,11 @@ function renderEquipStats(){
   const bar = document.getElementById('equipStatsBar');
   const fmt = formatEquipmentStat;
   const rows = [
-    {icon:'⚔️', label:'伤害加成', key:'damage'},
-    {icon:'❤️', label:'城墙生命', key:'maxHp'},
-    {icon:'🛡️',label:'护甲减伤', key:'armor'},
-    {icon:'👟', label:'攻击速度', key:'speed'},
-    {icon:'💊', label:'城墙修复', key:'regen'},
+    {icon:'◆', label:'伤害加成', key:'damage'},
+    {icon:'◆', label:'圣坛生命', key:'maxHp'},
+    {icon:'◆',label:'护甲减伤', key:'armor'},
+    {icon:'◆', label:'攻击速度', key:'speed'},
+    {icon:'◆', label:'圣坛修复', key:'regen'},
   ];
   bar.innerHTML = rows.map(r=>`
     <div class="equip-stat-item">
@@ -655,7 +655,7 @@ function renderAgentTab(){
         </div>
         <div>
           <button class="btn-upg" ${maxed||!canAfford?'disabled':''} onclick="upgradeAgentStat('${k}')">${maxed?'满':'升级'}</button>
-          ${!maxed?`<div class="upg-cost">灵石 ${cost}</div>`:''}
+          ${!maxed?`<div class="upg-cost">星尘 ${cost}</div>`:''}
         </div>
       </div>`;
   }
@@ -931,7 +931,7 @@ const Audio = (() => {
 document.addEventListener('touchstart', ()=>Audio.init(), {once:true});
 document.addEventListener('click',      ()=>Audio.init(), {once:true});
 </script>
-<script src="lobby.js?v=xiyou-1"></script>
+<script src="lobby.js?v=eclipse-1"></script>
 <script>initializeLobby();</script>
 </body>
 </html>

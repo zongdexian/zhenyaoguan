@@ -1,59 +1,63 @@
-/* Lobby theme: ink-blue lacquer panels with gold trim, matching the pixel battlefield. */
-:root{color-scheme:dark;--mint:#ffe08a;--gold:#e8a62a;--panel:#1c2044;--title:"Kaiti SC","STKaiti","KaiTi","Songti SC",serif}
-html,body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;background:#0a0b1c}
+/* Lobby theme: near-black slate, hairline borders and candle-gold serif type. */
+:root{color-scheme:dark;--mint:#ffd9a0;--gold:#c88a4a;--line:#5a5478;--title:"Songti SC","STSong","Noto Serif SC","SimSun",serif}
+html,body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;background:#05050e}
 button{font:inherit;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:2px solid #ffe08a;outline-offset:2px}
+button:focus-visible{outline:1px solid #ffd9a0;outline-offset:3px}
 canvas[data-sprite],#missionMapCanvas,#gameCanvas{image-rendering:pixelated}
-#app{background:radial-gradient(ellipse at 50% 20%,#262a5c 0,transparent 60%),#0a0b1c}
-#phoneFrame{flex-shrink:0;border-radius:24px;box-shadow:0 0 0 1px #c08a3455,0 30px 100px #000a;background:#0a0b1c}
-#lobbyScreen{background:#12142b}
-#gameScreen{background:#0a0b1c}
+#app{background:radial-gradient(ellipse at 50% 30%,#2a1220 0,transparent 60%),#05050e}
+#phoneFrame{flex-shrink:0;border-radius:24px;box-shadow:0 0 0 1px #5a547855,0 30px 100px #000c;background:#05050e}
+#lobbyScreen{background:#07060f}
+#gameScreen{background:#05050e}
 #gameCanvas{display:block;width:390px;height:844px;touch-action:none;user-select:none;-webkit-user-select:none}
 
-#statusBar{position:relative;padding:max(44px,calc(env(safe-area-inset-top) + 10px)) 12px 9px;background:#12142b;border-bottom:2px solid #c08a34;box-shadow:0 2px 0 #0a0a18;pointer-events:auto}
-.survivor-profile{display:flex;align-items:center;gap:9px}
-.profile-avatar{width:42px;height:42px;border:2px solid var(--gold);background:#3a2f6c;display:grid;place-items:start center;overflow:hidden}
-.profile-avatar canvas{width:60px;margin:-2px -11px 0}
-.profile-name{font-family:var(--title);font-size:17px;font-weight:700;letter-spacing:1px;color:#ffe9b0}
-.profile-lv-num{font-size:11px;color:#a8b4dc}
-.res-chips{gap:7px}
-.res-chip{padding:5px 10px 5px 6px;font-size:13px;color:#ffe9b0!important;background:#0c0e22;border:1px solid #c08a3480;border-radius:4px;gap:6px}
+#statusBar{position:relative;padding:max(44px,calc(env(safe-area-inset-top) + 10px)) 14px 10px;background:#07060f;border-bottom:1px solid #5a547866;pointer-events:auto}
+.survivor-profile{display:flex;align-items:center;gap:10px}
+.profile-avatar{width:40px;height:40px;border:1px solid var(--gold);background:radial-gradient(circle at 50% 60%,#5a2418,#120a14);display:grid;place-items:start center;overflow:hidden}
+.profile-avatar canvas{width:50px;margin:2px -5px 0}
+.profile-name{font-family:var(--title);font-size:17px;font-weight:700;letter-spacing:3px;color:#ffe2b0}
+.profile-lv-num{font-size:11px;color:#8f88b4}
+.res-chips{gap:14px}
+.res-chip{padding:0;font-size:14px;color:#e8e4f4!important;background:none;border:0;border-radius:0;gap:6px}
 .res-chip canvas{width:18px}
 
-#tab-mission{overflow:hidden;background:#0d1030}
+#tab-mission{overflow:hidden;background:#0b0610}
 #missionMapCanvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.chapter-head{position:absolute;top:26px;left:0;right:0;text-align:center;pointer-events:none}
-.chapter-head h1{font-family:var(--title);font-size:50px;line-height:1.1;font-weight:700;letter-spacing:8px;margin-right:-8px;color:#ffe9b0;text-shadow:0 3px 0 #8a4e12,0 6px 0 #2a1030,0 0 26px #ffb84a88}
-.chapter-head p{margin-top:10px;font-size:13px;letter-spacing:4px;color:#d9c8ff}
-.chapter-card{position:absolute;left:0;right:0;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.chapter-plaque{min-width:236px;padding:11px 24px;text-align:center;background:#12142bee;border:2px solid #c08a34;box-shadow:0 0 0 2px #0a0a18}
-.chapter-plaque strong{display:block;font-family:var(--title);font-size:21px;letter-spacing:2px;color:#ffe9b0}
-.chapter-plaque span{display:block;margin-top:4px;font-size:12px;color:#a8b4dc}
-.start-button{width:236px;height:58px;border:0;border-radius:4px;font-family:var(--title);font-size:26px;font-weight:700;letter-spacing:6px;text-indent:6px;color:#fff;text-shadow:0 2px 0 #6b3a12,0 0 3px #6b3a12;background:linear-gradient(#ffd76a 0 4px,#e8a62a 4px);box-shadow:0 5px 0 #8a4e12,0 0 0 2px #0a0a18,0 7px 0 #0a0a18}
-.start-button:active{transform:translateY(3px);box-shadow:0 2px 0 #8a4e12,0 0 0 2px #0a0a18,0 4px 0 #0a0a18}
+.chapter-head{position:absolute;top:22px;left:0;right:0;text-align:center;pointer-events:none}
+.chapter-head h1{font-family:var(--title);font-size:47px;line-height:1.15;font-weight:700;letter-spacing:11px;margin-right:-11px;color:transparent;background:linear-gradient(#fff6dc 15%,#ffd9a0 50%,#b8623a 88%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 #1a0810) drop-shadow(0 0 18px #ff6a2a77)}
+.chapter-head p{margin-top:8px;font-family:var(--title);font-size:13px;letter-spacing:3px;color:#d8b8a8}
+.chapter-card{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.chapter-plaque{text-align:center;text-shadow:0 1px 6px #000}
+.chapter-plaque strong{display:block;font-family:var(--title);font-size:20px;letter-spacing:4px;color:#ffe2b0}
+.chapter-plaque span{display:block;margin-top:6px;font-size:12px;color:#b0a8c8}
+.start-button{position:relative;width:212px;height:50px;border:1px solid #c88a4a;font-family:var(--title);font-size:21px;font-weight:700;letter-spacing:8px;text-indent:8px;color:#ffe2b0;background:linear-gradient(#2a1620f2,#140c18f2);box-shadow:0 0 0 3px #07060f,0 0 34px #ff6a2a55}
+.start-button:before,.start-button:after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;background:#ffb866;transform:rotate(45deg)}
+.start-button:before{left:-5px}.start-button:after{right:-5px}
+.start-button:active{background:#3a2028}
 
-#bottomNav{height:74px;padding:0;background:#12142b;border-top:2px solid #c08a34}
-.nav-btn{gap:4px;padding:0;font-size:13px;font-weight:600;color:#8c98c4;border-right:1px solid #0a0a18}
-.nav-btn .nav-icon{font-family:var(--title);font-size:25px;font-weight:700}
-.nav-btn.active{color:#ffe9b0;background:linear-gradient(#7a1a26,#4c0d1e)}
-.nav-btn.active .nav-icon{filter:none;color:#ffd23e}
+#bottomNav{height:72px;padding:0;background:#07060f;border-top:1px solid #5a547866}
+.nav-btn{gap:5px;padding:0;font-family:var(--title);font-size:14px;font-weight:700;letter-spacing:3px;text-indent:3px;color:#78719a}
+.nav-btn .nav-icon{font-size:21px;letter-spacing:0;text-indent:0}
+.nav-btn.active{color:#ffe2b0;background:radial-gradient(ellipse at 50% 100%,#6a2a1a88,transparent 72%)}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 7px #ff8a3a);color:#ffc46a}
 
-.tab-page:not(#tab-mission){padding:18px;overflow-y:auto;touch-action:pan-y;background:#151833}
-.agent-hero,.char-mannequin,.modal-card{background:linear-gradient(150deg,#282d5c,#1c2044);border:1px solid #c08a3466;border-radius:6px}
-.char-mannequin{background:radial-gradient(ellipse at 50% 42%,#5a3d8a88,transparent 62%),linear-gradient(150deg,#282d5c,#1a1d3e)}
-.stat-card,.equip-stats-bar{background:#1c2044;border-color:#5a648f55;border-radius:6px}
-.agent-avatar{width:72px;height:78px;overflow:hidden;background:#3a2f6c;border:2px solid var(--gold);display:grid;justify-items:center;align-items:start}
-.agent-avatar canvas{width:106px;margin:2px -19px 0}
-.agent-name,.character-caption strong,.loadout-heading h2{font-family:var(--title);color:#ffe9b0}
-.agent-name{font-size:22px}
-.sec-title,.inv-title{color:#ffe08a}
-.stat-ico{width:36px;height:36px;display:grid;place-items:center;font-family:var(--title);font-size:21px;font-weight:700;color:#a81c24;background:#f2cd62;border:2px solid #b8751c}
-.stat-lbl{font-size:12px;color:#c8d2f4}.stat-bonus{font-size:11px;color:#7cf09a}
-.btn-upg{background:var(--gold);color:#2a1408}.btn-upg:disabled{background:#2c315c;color:#8088ac}
-.upg-cost{font-size:11px;color:#7cf0c8}
-.loadout-count{color:#ffe08a;border-color:#c08a3466}
-.loadout-tip,.inventory-empty{font-size:11px;color:#a8b4dc}
-.character-portrait{width:158px;height:auto;max-width:none;filter:drop-shadow(0 8px 0 #0a0c1e66)}
-.character-caption{margin-top:12px}.character-caption span{color:#a8b4dc}
-.equip-slot-lbl{font-size:10px;color:#a8b4dc}
+.tab-page:not(#tab-mission){padding:18px;overflow-y:auto;touch-action:pan-y;background:#0a0914}
+.agent-hero,.char-mannequin,.modal-card{background:#110f20;border:1px solid #5a547880;border-radius:0}
+.char-mannequin{background:radial-gradient(ellipse at 50% 46%,#7a321c77,transparent 60%),#110f20}
+.stat-card,.equip-stats-bar{background:#110f20;border-color:#5a547850;border-radius:0}
+.equip-slot,.inv-item,.inv-empty{border-radius:0}
+.agent-avatar{width:70px;height:76px;overflow:hidden;background:radial-gradient(circle at 50% 60%,#5a2418,#120a14);border:1px solid var(--gold);display:grid;justify-items:center;align-items:start}
+.agent-avatar canvas{width:88px;margin:4px -9px 0}
+.agent-name,.character-caption strong,.loadout-heading h2{font-family:var(--title);color:#ffe2b0}
+.agent-name{font-size:21px;letter-spacing:3px}
+.sec-title,.inv-title{color:#ffd9a0}
+.stat-ico{width:36px;height:44px;display:grid;place-items:center;font-family:var(--title);font-size:18px;font-weight:700;color:#fff2d8;background:linear-gradient(#a84a1e,#4a1a14);border:1px solid #0a0914;outline:1px solid #7a4a3a;border-radius:18px 18px 0 0}
+.stat-lbl{font-size:12px;color:#c9c2e6}.stat-bonus{font-size:11px;color:#a0f0c0}
+.btn-upg{background:#2a1620;border:1px solid #c88a4a;border-radius:0;color:#ffe2b0}.btn-upg:disabled{background:#16142a;border-color:#38344f;color:#6a648c}
+.upg-cost{font-size:11px;color:#8ff4ea}
+.loadout-count{color:#ffd9a0;border-color:#c88a4a66;border-radius:0}
+.loadout-tip,.inventory-empty{font-size:11px;color:#8f88b4}
+.character-portrait{width:150px;height:auto;max-width:none;filter:drop-shadow(0 0 22px #ff7a2a55)}
+.character-caption{margin-top:12px}.character-caption span{color:#a89fc4}
+.equip-slot-lbl{font-size:10px;color:#a89fc4}
 .modal-card{max-width:350px}
+.equip-stat-ico{font-size:9px!important;color:#c88a4a}
