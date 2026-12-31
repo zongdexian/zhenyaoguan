@@ -118,13 +118,6 @@ const Pixel=(()=>{
       ringShape(a,35.6,8+lift,6,1.7,'gold').ell(35.6,8+lift,2.3,2.3,['#ffb347','#fff6d0'],false);
       for(const [x,y] of [[35.6,.8],[42,8],[29.2,8]])a.dot(x-.5,y+lift,'#ffe9a8',1,1.4);
     }},
-    wisp:{w:24,h:26,draw(a,pose){
-      a.curve([12,16,18,21,13,25],2.6,.4,['#1a6a78','#45c8c4','#a8f4ea'],false);
-      a.poly([5,9,3,1,10,5],'moon').poly([19,9,21,1,14,5],'moon');
-      a.ell(12,11,7,6.6,'moon').ell(12,12.6,4.8,4,['#a4d0f4','#f2fbff'],false);
-      if(pose===1)a.dot(8.4,10,'#0c2b38',2,3).dot(13.6,10,'#0c2b38',2,3).dot(8.8,10,'#45c8c4',.9,1).dot(14,10,'#45c8c4',.9,1);
-      else a.limb(8,11.6,.5,10.4,11.6,.5,['#28407a'],false).limb(13.6,11.6,.5,16,11.6,.5,['#28407a'],false);
-    }},
     archer:{w:36,h:46,draw(a,pose){
       const pull=pose===1?5:0;
       a.poly([10,22,23,22,28,42,22,45,16,43,10,45,4,42],'teal');
@@ -162,6 +155,56 @@ const Pixel=(()=>{
       a.dot(15.4,26,'#1c1c30',7,.9).dot(16.4,28,'#1c1c30',5,.9);
       a.poly([10,35,14,31,24,32,28,35],['#1c2e24','#2f4a33','#4b6e47'],false);
       for(const [x,h] of [[6,3.6],[32,4.6]]){a.dot(x-1.2,33-h,'#d8cfae',2.6,h+1).dot(x-.6,31.2-h,'#ffb347',1.4,1.8).dot(x-.4,30-h,'#fff0b0',.9,1.6);}
+    }},
+    // Seen from behind: what the player sees once a figure stands on the field, facing the enemy.
+    watcherBack:{w:42,h:58,draw(a,pose){
+      const lift=pose===1?-3:0;
+      a.limb(7.5,17+lift,.8,8.5,55+lift,.8,'gold');ringShape(a,7.4,12+lift,6,1.7,'gold').ell(7.4,12+lift,2.3,2.3,['#ffb347','#fff6d0'],false);
+      for(const [x,y] of [[7.4,4.8],[13.8,12],[1,12]])a.dot(x-.5,y+lift,'#ffe9a8',1,1.4);
+      a.poly([15,28,30,28,37,53,31,56,22.5,54,14,56,8,53],'ember');
+      for(const [x0,x1] of [[19,14.5],[22.5,22.5],[26,30.5]])a.limb(x0,36,.6,x1,54,.6,['#3a1410','#5c2216'],false);
+      a.poly([8.6,51,13,49.6,14.6,55.4,9,53.4],['#8a3418','#ffc36a'],false).poly([36.4,51,32,49.6,30.4,55.4,36,53.4],['#8a3418','#ffc36a'],false);
+      a.limb(29,33,3,33,40,2.2,'ember').limb(16,33,3,10.2,37+lift,2.2,'ember').ell(8.6,38+lift,1.6,1.6,'skin');
+      a.poly([11,35,15,26,22.5,24,30,26,34,35,29,39,22.5,41,16,39],'ember').curve([11.6,35.6,22.5,45,33.4,35.6],.6,.6,'gold',false);
+      ringShape(a,22.5,33.4,4,1.1,['#f0b84a','#fff0b0']).ell(22.5,33.4,1.6,1.6,['#ffc36a','#fff6d0'],false);
+      for(let i=0;i<8;i++){const t=i*Math.PI/4;a.dot(22.5+Math.cos(t)*5.4-.5,33.4+Math.sin(t)*5.4-.5,'#f0b84a',1,1);}
+      a.poly([13,25,14.6,13,22,5,30.4,13,32,25,27.6,30,17.4,30],'ember').curve([22,6,24.4,17,22.5,29],.6,.6,['#5c2216','#8a3418'],false).curve([16,27.6,22.5,31.4,29,27.6],.6,.6,'gold',false);
+    }},
+    archerBack:{w:40,h:56,draw(a,pose){
+      // The bow is raised toward the gate, so it shows above the hood.
+      const pull=pose===1?0:7;
+      a.curve([3,19,20,-7,37,19],1,1,['#1a6a78','#8ff0e4','#ffffff'],false);
+      a.limb(3,19,.35,20,17+pull,.35,['#c8fff4'],false).limb(20,17+pull,.35,37,19,.35,['#c8fff4'],false);
+      if(pose!==1)a.limb(20,4,.6,20,24,.6,['#ffffff','#c8fff4'],false).poly([17.4,4.6,20,0,22.6,4.6],['#ffffff'],false);
+      a.limb(13,33,2.2,9.4,23,1.7,'teal').limb(27,33,2.2,27.5,23,1.7,'teal').ell(9.6,20.6,1.5,1.5,'skin').ell(26.4,21,1.5,1.5,'skin');
+      a.poly([13,32,27,32,34,52,28,55,20,53,12,55,6,52],'teal');
+      for(const [x0,x1] of [[16.6,12.5],[20,20],[23.4,27.5]])a.limb(x0,40,.55,x1,53,.55,['#07131c','#0c2b38'],false);
+      a.limb(7.4,51.4,.5,12.6,53.8,.5,['#45c8c4','#c8fff4'],false).limb(32.6,51.4,.5,27.4,53.8,.5,['#45c8c4','#c8fff4'],false);
+      a.poly([9,38,14,30,20,28,26,30,31,38,20,43.5],'teal').curve([9.6,38.4,20,46,30.4,38.4],.5,.5,['#45c8c4','#c8fff4'],false);
+      a.poly([12,28,13,18,20,10,27,18,28,28,24,33,16,33],'teal').curve([20,11,22,21,20,32],.55,.55,['#0c2b38','#1a5f70'],false);
+      // Quiver slung across the back.
+      for(const [x,y] of [[23.6,27.6],[26,28.6],[28.4,30.4]])a.limb(x,y,.6,x-1.6,y+5,.6,['#c8fff4'],false).dot(x-.9,y-1.4,'#ffffff',2,1.8);
+      a.poly([20.6,31.6,27.8,35.4,21,48,15.6,45.2],['#1e1218','#3c2624','#6e4a34']).limb(20.9,32.4,.6,27.3,35.8,.6,'gold',false).limb(16.4,44.4,.6,21.2,46.8,.6,'gold',false);
+    }},
+    priestBack:{w:40,h:56,draw(a,pose){
+      const lift=pose===1?-3:0;
+      a.limb(6.5,18+lift,.7,7.4,54+lift,.7,['#5a86cc','#a4d0f4','#ffffff']);
+      crescent(a,6.8,12+lift,6.2,-3,['#7ab8f0','#d8f2ff','#ffffff']).ell(4.8,11+lift,1.4,1.4,['#ffffff'],false);
+      a.poly([15,28,29,28,36,52,29,55,22,53,15,55,8,52],'moon');
+      for(const [x0,x1] of [[18.6,14.5],[25.4,29.5]])a.limb(x0,40,.55,x1,53.4,.55,['#28407a','#456ab0'],false);
+      a.limb(9.4,51.6,.6,15,54,.6,['#ffffff'],false).limb(34.6,51.6,.6,29,54,.6,['#ffffff'],false);
+      a.limb(16,34,2.2,9.4,36+lift,1.7,'moon').limb(28,34,2.2,32.4,40,1.7,'moon').ell(7.6,37+lift,1.5,1.5,'skin').ell(32.8,41.4,1.3,1.3,'skin');
+      a.poly([11.6,35,16,27,22,25,28,27,32.4,35,22,40.5],'moon').curve([12,35.6,22,43.4,32,35.6],.55,.55,['#ffffff'],false);
+      a.poly([20.2,40,23.8,40,24.6,53,22,55,19.4,53],['#1a2450','#28407a','#456ab0']);crescent(a,22,45.4,2.4,1.2,['#a4d0f4','#ffffff']);
+      a.poly([15,25,16,15,22,5,28,15,29,25,25,30,19,30],'moon').limb(22,7,.6,22,29,.6,['#28407a','#456ab0'],false);
+      ringShape(a,22,18,12.2,1.4,['#7ab8f0','#d8f2ff','#ffffff']);
+      for(let i=0;i<9;i++){const t=Math.PI*(1+i/8);a.dot(22+Math.cos(t)*12-.6,18+Math.sin(t)*12-.6,'#ffffff',1.4,1.4);}
+    }},
+    fenceBack:{w:38,h:36,draw(a){
+      a.poly([12,34,12,13,14.5,8,19,5.5,23.5,8,26,13,26,34],'slate').limb(16,12,.5,17.6,19,.5,['#1c1c30'],false).limb(17.6,19,.5,15.6,24,.5,['#1c1c30'],false);
+      a.poly([12,34,12,24,14,27,16.6,26,18.4,30,23,31,26,28,26,34],['#1c2e24','#2f4a33','#4b6e47'],false);
+      for(const x of [3,8.6,14.4,23.6,29.4,35])a.limb(x,11,1.05,x,34,1.05,'iron').poly([x-2.2,11,x,4.5,x+2.2,11,x,13],'iron');
+      a.limb(1,16,1.1,37,16,1.1,'iron').limb(1,29,1.1,37,29,1.1,'iron');for(const x of [3,8.6,14.4,23.6,29.4,35])a.dot(x-.7,15.3,'#8a94b6',1.4,1.4).dot(x-.7,28.3,'#8a94b6',1.4,1.4);
     }},
     wraith:{w:30,h:38,draw(a,pose){
       const k=pose===1?1.5:-1.5;

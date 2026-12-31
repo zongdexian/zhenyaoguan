@@ -2,17 +2,17 @@
 
 // Wall-defence simulation. It knows nothing about the canvas: the view reads this state and drains `events`.
 function createBattle(bonus={},random=Math.random){
-  const HERO={x:189,y:WALL_Y+14},PET={x:232,y:WALL_Y+8},SPAWN_Y=GRID.y-34,ARMED_Y=GRID.y-22;
+  const HERO={x:195,y:WALL_Y+14},SPAWN_Y=GRID.y-34,ARMED_Y=GRID.y-22;
   const STARTING_OFFERS=[['archer'],['mana']];
   const wallMax=Math.round(200+(bonus.maxHp||0));
-  let uid=0,spawns=[],waveClock=0,heroClock=.6,petClock=1.1;
+  let uid=0,spawns=[],waveClock=0,heroClock=.6;
   const b={
     status:'play',time:0,wave:0,waves:CHAPTER.waves.length,kills:0,gold:0,
     mana:6,maxMana:20,wallHp:wallMax,wallMax,
     level:1,xp:0,xpNeed:3,pendingUpgrades:0,offer:null,rerolls:1,
     deck:{},omens:{},cooldowns:{},items:{candle:0,vial:0},
     units:[],enemies:[],shots:[],suns:[],events:[],slain:[],
-    hero:HERO,pet:PET,
+    hero:HERO,
   };
   const emit=(type,data={})=>b.events.push({type,...data});
   const total=(id,key)=>CARDS[id].levels.slice(0,b.deck[id]||1).reduce((sum,level)=>sum+(level?.[key]||0),0);
@@ -208,10 +208,9 @@ function createBattle(bonus={},random=Math.random){
     emit('shoot',{kind,x,y});
   }
   function updateHero(dt){
-    heroClock-=dt*(1+(bonus.speed||0));petClock-=dt*(1+(bonus.speed||0));
+    heroClock-=dt*(1+(bonus.speed||0));
     const target=frontEnemy();if(!target)return;
-    if(heroClock<=0){heroClock=.8;shoot('crescent',HERO.x+20,HERO.y-50,target,10*power(),430);}
-    if(petClock<=0){petClock=1.6;shoot('moon',PET.x,PET.y-20,target,13*power(),330);}
+    if(heroClock<=0){heroClock=.8;shoot('crescent',HERO.x-14,HERO.y-52,target,16*power(),430);}
   }
   function updateUnits(dt){
     for(const unit of b.units){
@@ -221,8 +220,8 @@ function createBattle(bonus={},random=Math.random){
       const target=frontEnemy(reach(unit.id,unit.col,unit.row));if(!target){unit.clock=0;continue;}
       unit.clock=card.interval;unit.attack=1;
       const damage=card.damage*(1+total(unit.id,'damage'))*power();
-      if(unit.id==='archer')shoot('arrow',unit.x+16,unit.y-24,target,damage,520);
-      else shoot('frost',unit.x+20,unit.y-44,target,damage,360,{freeze:card.freeze+total(unit.id,'freeze')});
+      if(unit.id==='archer')shoot('arrow',unit.x,unit.y-46,target,damage,520);
+      else shoot('frost',unit.x-18,unit.y-46,target,damage,360,{freeze:card.freeze+total(unit.id,'freeze')});
     }
   }
   function updateShots(dt){
@@ -261,7 +260,7 @@ function createBattle(bonus={},random=Math.random){
   function update(dt){
     if(b.status!=='play'||b.offer)return;
     if(!b.wave){
-      b.pendingUpgrades=1;openUpgrade();startWave();return;
+      b.pendingUpgrades=STARTING_OFFERS.length;openUpgrade();startWave();return;
     }
     b.time+=dt;waveClock-=dt;
     b.mana=Math.min(b.maxMana,b.mana+.32*manaRate()*dt);

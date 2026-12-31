@@ -80,8 +80,8 @@ const Scene=(()=>{
     }
   }
   // Light falling through a window: the glass pattern stretched across the floor.
-  function shaft(hue,from,to,steps){
-    const c=canvas(W,H),g=c.getContext('2d'),colors={amber:['#ffb347','#ffd98a','#e07a2a'],teal:['#2cc0c4','#8ff4ea','#1a7f9a'],red:['#e0442c','#ff9a5a','#b02a30'],blue:['#4a8cf0','#b4dcff','#6a5ae0']}[hue];
+  function shaft(from,to,steps){
+    const c=canvas(W,H),g=c.getContext('2d'),colors=['#e0442c','#ff9a5a','#b02a30'];
     for(let j=0;j<steps;j++){
       const t=j/steps,cx=from.x+(to.x-from.x)*t+Math.sin(t*1.7)*from.bend,y=from.y+(to.y-from.y)*t,half=(from.w+(to.w-from.w)*t)/2;
       for(let i=-Math.floor(half);i<=half;i++){
@@ -225,18 +225,18 @@ const Scene=(()=>{
       paintUnderside(b,w,bottom);paintFloor(b,w,top,bottom,{stone:WARM,seed:130});paintWalls(b,w,top,84,{stone:['#1c0f1a','#301a26','#462634','#603444','#85505a'],seed:140});
       for(const [x,hue] of [[52,'red'],[104,'amber'],[156,'amber'],[208,'red']])paintWindow(b,x,top,17,22,52,hue);
       b.save();b.globalCompositeOperation='lighter';
-      b.globalAlpha=.8;b.drawImage(shaft('red',{x:50,y:292,w:22,bend:14},{x:62,y:420,w:54},128),0,0);b.drawImage(shaft('red',{x:210,y:292,w:22,bend:-14},{x:198,y:420,w:54},128),0,0);
+      b.globalAlpha=.8;b.drawImage(shaft({x:50,y:292,w:22,bend:14},{x:62,y:420,w:54},128),0,0);b.drawImage(shaft({x:210,y:292,w:22,bend:-14},{x:198,y:420,w:54},128),0,0);
       b.translate(130,356);b.scale(1,.5);b.globalAlpha=.55;b.drawImage(sigil('#ff8a3a'),-62,-62,124,124);b.restore();
       for(const [x,y] of [[24,318],[236,318]]){const p=pillar(74,x<100);b.drawImage(p,x-11,y-70);}
       const lamp=candles();for(const [x,y] of [[70,340],[190,340],[34,392],[226,392]])b.drawImage(lamp,x-10,y-14);
       const shade=b.createLinearGradient(0,380,0,h);shade.addColorStop(0,'#08040c00');shade.addColorStop(1,'#08040cdd');b.fillStyle=shade;b.fillRect(0,380,w,h-380);
     }
     g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=false;g.drawImage(lobbyBase,0,0);
-    const hero=Pixel.sprite('watcher',0,1.5),wisp=Pixel.sprite('wisp',Math.sin(time*.8)>.9?1:0,1),bob=Math.sin(time*2)>0?1:0;
+    const hero=Pixel.sprite('watcher',0,1.5),bob=Math.sin(time*2)>0?1:0;
     g.fillStyle='#07040a';g.globalAlpha=.5;g.beginPath();g.ellipse(130,361,24,7,0,0,TAU);g.fill();g.globalAlpha=1;
     g.globalCompositeOperation='lighter';g.globalAlpha=.55+.06*Math.sin(time*7);g.drawImage(glow('#ff9a3a'),75,268,120,120);
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
-    g.drawImage(hero,130-Math.round(hero.width/2),364-hero.height+bob,hero.width,hero.height-bob);g.drawImage(wisp,166,300+Math.round(Math.sin(time*1.8)*4));
+    g.drawImage(hero,130-Math.round(hero.width/2),364-hero.height+bob,hero.width,hero.height-bob);
     for(const [x,y] of [[70,340],[190,340],[34,392],[226,392]])for(const [dx,dy] of [[-5,-8],[0,-12],[5,-9]])flame(g,x+dx-1,y+dy,time,x+dx,.32);
     g.globalCompositeOperation='lighter';
     for(const [x,y] of [[70,330],[190,330],[34,382],[226,382]]){g.globalAlpha=.34+.06*Math.sin(time*8+x);g.drawImage(glow('#ff8a2a'),x-34,y-34,68,68);}
@@ -246,5 +246,5 @@ const Scene=(()=>{
     g.globalAlpha=1;g.globalCompositeOperation='source-over';
   }
 
-  return {PX,W,H,SEAL,LINE,FLOOR_TOP,FIRES,canvas,hash,noise,fold,battlefield,shaft,sigil,rune,galaxy,candles,flame,glow,blackSun,lobby};
+  return {PX,W,H,SEAL,LINE,FLOOR_TOP,FIRES,canvas,hash,noise,fold,battlefield,sigil,rune,galaxy,candles,flame,glow,blackSun,lobby};
 })();

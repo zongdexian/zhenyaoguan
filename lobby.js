@@ -49,6 +49,7 @@ let runSettled=false;
 const BATTLE_OPTIONS={
   comfort,toggleSound,toggleMotion,loot:null,
   sound:(name,...args)=>Audio[name]?.(...args),
+  music:(track,wave)=>Audio.setMusic(track,wave),
   onPause:paused=>paused?Audio.pauseBGM():Audio.resumeBGM(),
   onFinish:finishRun,onExit:leaveBattle,
 };
